@@ -18,6 +18,7 @@ fun ClyroTheme(
             colorScheme = colorScheme,
             typography = typography,
             content = content,
+            shapes = AppShapes
         )
     }
 }
