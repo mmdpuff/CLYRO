@@ -1,5 +1,7 @@
 package com.mmdpuff.clyro.ui.theme
 
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
 val darkPrimary = Color(0xFF9ED6FF)
@@ -29,3 +31,55 @@ val lightSuccessContainer = Color(0xFFE0F3E9)
 val lightError = Color(0xFFA63946)
 val lightLink = Color(0xFFF5FAFF)
 val lightLinkContainer = Color(0xFFCBDEF1)
+
+
+val LightColorScheme = lightColorScheme(
+    primary = lightPrimary,
+    onPrimary = lightBackground,
+    primaryContainer = lightPrimaryContainer,
+    onPrimaryContainer = lightOnSurface,
+    secondary = lightSuccess,
+    onSecondary = lightBackground,
+    secondaryContainer = lightSuccessContainer,
+    onSecondaryContainer = lightSuccess,
+    tertiary = lightLink,
+    onTertiary = lightBackground,
+    tertiaryContainer = lightLinkContainer,
+    onTertiaryContainer = lightBackground,
+    background = lightBackground,
+    onBackground = lightOnSurface,
+    surface = lightSurface,
+    onSurface = lightOnSurface,
+    surfaceVariant = lightSurfaceVariant,
+    onSurfaceVariant = lightOnSurfaceVariant,
+    outline = lightOutline,
+    outlineVariant = lightSurfaceVariant,
+    error = lightError,
+    onError = lightBackground,
+    scrim = Color.White
+)
+val DarkColorScheme = darkColorScheme(
+    primary = darkPrimary,
+    onPrimary = darkBackground,
+    primaryContainer = darkPrimaryContainer,
+    onPrimaryContainer = darkOnSurface,
+    secondary = darkSuccess,
+    onSecondary = darkBackground,
+    secondaryContainer = darkSuccessContainer,
+    onSecondaryContainer = darkSuccess,
+    tertiary = darkLink,
+    onTertiary = darkBackground,
+    tertiaryContainer = darkLinkContainer,
+    onTertiaryContainer = darkBackground,
+    background = darkBackground,
+    onBackground = darkOnSurface,
+    surface = darkSurface,
+    onSurface = darkOnSurface,
+    surfaceVariant = darkSurfaceVariant,
+    onSurfaceVariant = darkOnSurfaceVariant,
+    outline = darkOutline,
+    outlineVariant = darkSurfaceVariant,
+    error = darkError,
+    onError = darkBackground,
+    scrim = Color.Black
+)
