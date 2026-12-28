@@ -12,47 +12,42 @@ internal fun createTypography(
     fontFamily: FontFamily
 ): Typography {
 
-    val defaults = Typography()
-
-    fun TextStyle.withAppFont(): TextStyle = copy(
+    fun style(
+        size: Int,
+        lineHeight: Int,
+        weight: FontWeight = FontWeight.Normal
+    ) = TextStyle(
         fontFamily = fontFamily,
-        letterSpacing =letterSpacing
+        fontWeight = weight,
+        fontSize = size.sp,
+        lineHeight = lineHeight.sp
     )
 
-    return defaults.copy(
-        displayLarge = defaults.displayLarge.withAppFont(),
-        displayMedium = defaults.displayMedium.withAppFont(),
-        displaySmall = defaults.displaySmall.withAppFont(),
-
-        headlineLarge = defaults.headlineLarge.withAppFont(),
-        headlineMedium = defaults.headlineMedium.withAppFont(),
-        headlineSmall = defaults.headlineSmall.withAppFont(),
-
-        titleLarge = defaults.titleLarge.withAppFont()
-            .copy(fontWeight = FontWeight.SemiBold, fontSize = 24.sp),
-        titleMedium = defaults.titleMedium.withAppFont(),
-        titleSmall = defaults.titleSmall.withAppFont(),
-
-        bodyLarge = defaults.bodyLarge.withAppFont(),
-        bodyMedium = defaults.bodyMedium.withAppFont(),
-        bodySmall = defaults.bodySmall.withAppFont(),
-
-        labelLarge = defaults.labelLarge.withAppFont(),
-        labelMedium = defaults.labelMedium.withAppFont(),
-        labelSmall = defaults.labelSmall.withAppFont()
+    return Typography(
+        displayLarge = style(94, 94),
+        displayMedium = style(44, 46),
+        displaySmall = style(36, 40),
+        headlineLarge = style(36, 40),
+        headlineMedium = style(22, 25),
+        headlineSmall = style(22, 27),
+        titleLarge = style(24, 27),
+        titleMedium = style(20, 24),
+        titleSmall = style(17, 22),
+        bodyLarge = style(14, 19),
+        bodyMedium = style(14, 18),
+        bodySmall = style(12, 16),
+        labelLarge = style(13, 17),
+        labelMedium = style(11, 15),
+        labelSmall = style(10, 14)
     )
 }
 
 @Composable
-internal fun rememberAppTypography(
-): Typography {
+internal fun rememberAppTypography(): Typography {
 
-    val fontFamily =  rememberInterFontFamily()
-
+    val fontFamily = rememberInterFontFamily()
 
     return remember(fontFamily) {
-        createTypography(
-            fontFamily = fontFamily,
-        )
+        createTypography(fontFamily)
     }
 }
