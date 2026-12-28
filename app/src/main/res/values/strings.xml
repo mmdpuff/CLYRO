@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Clyro</string>
+    <string name="HourlyForecastTitle">Hourly forecast</string>
+    <string name="LocalTimeLabel">LOCAL TIME</string>
 </resources>
