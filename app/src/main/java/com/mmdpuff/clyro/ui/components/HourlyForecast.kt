@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -59,7 +60,7 @@ fun HourlyForecast(modifier: Modifier = Modifier, hourlyForecastDTO: List<Hourly
                 items(hourlyForecastDTO) { item ->
                     Box(
                         Modifier.background(
-                            color = MaterialTheme.colorScheme.primaryContainer,
+                            color = if (item.time == "Now") MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
                             shape = RoundedCornerShape(14.dp)
                         )
                     ) {
@@ -85,12 +86,13 @@ fun HourlyForecast(modifier: Modifier = Modifier, hourlyForecastDTO: List<Hourly
                                 tint = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                item.temperature + "°", style = MaterialTheme.typography.labelLarge,
+                                item.temperature, style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                         }
                     }
                 }
+
             }
         }
     }

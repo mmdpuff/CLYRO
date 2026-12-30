@@ -5,5 +5,4 @@ data class DailyForecastDTO(
     val forecastCondition: String,
     val lowTemperature: String,
     val highTemperature: String,
-    val Icon: Int
 )
