@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -47,7 +48,13 @@ fun DailyForecast(modifier: Modifier = Modifier, dailyForecastDTO: List<DailyFor
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
-                Icon(Icons.AutoMirrored.Filled.ArrowForwardIos, contentDescription = null)
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowForwardIos,
+                    contentDescription = null,
+                    Modifier.width(15.dp),
+                    tint = MaterialTheme.colorScheme.primary,
+
+                    )
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 items(dailyForecastDTO) { item ->
