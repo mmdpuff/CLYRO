@@ -1,5 +1,7 @@
 package com.mmdpuff.clyro.ui.components
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,8 +23,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mmdpuff.clyro.R
 import com.mmdpuff.clyro.data.dto.DailyForecastDTO
+import com.mmdpuff.clyro.ui.extensions.toDayName
 import com.mmdpuff.clyro.ui.theme.ClyroTheme
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun DailyForecast(modifier: Modifier = Modifier, dailyForecastDTO: List<DailyForecastDTO>) {
     Box(
@@ -61,7 +65,7 @@ fun DailyForecast(modifier: Modifier = Modifier, dailyForecastDTO: List<DailyFor
                         horizontalArrangement = Arrangement.spacedBy(15.dp)
                     ) {
                         Text(
-                            item.forecastDay,
+                            item.forecastDay.toDayName(),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
@@ -77,12 +81,12 @@ fun DailyForecast(modifier: Modifier = Modifier, dailyForecastDTO: List<DailyFor
                             modifier = Modifier.weight(1f)
                         )
                         Text(
-                            item.lowTemperature + " °",
+                            item.lowTemperature,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
-                            item.highTemperature + " °",
+                            item.highTemperature,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
@@ -93,6 +97,7 @@ fun DailyForecast(modifier: Modifier = Modifier, dailyForecastDTO: List<DailyFor
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 @Preview(name = "Light")
 fun DailyForecastPreviewLight() {
@@ -126,6 +131,7 @@ fun DailyForecastPreviewLight() {
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 @Preview(name = "Dark")
 fun DailyForecastPreviewDark() {
