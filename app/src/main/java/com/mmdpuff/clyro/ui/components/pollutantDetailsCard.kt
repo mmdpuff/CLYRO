@@ -2,6 +2,7 @@ package com.mmdpuff.clyro.ui.components
 
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -15,7 +16,12 @@ import androidx.compose.ui.unit.dp
 import com.mmdpuff.clyro.ui.theme.ClyroTheme
 
 @Composable
-fun PollutantDetailsCard(modifier: Modifier = Modifier, metricLabel: String, metricValue: String) {
+fun PollutantDetailsCard(
+    modifier: Modifier = Modifier,
+    pollutantSymbol: String,
+    pollutantValue: String,
+    pollutantName: String
+) {
     Box(
         modifier
             .background(
@@ -25,19 +31,19 @@ fun PollutantDetailsCard(modifier: Modifier = Modifier, metricLabel: String, met
             .padding(12.dp),
         contentAlignment = Alignment.CenterStart
     ) {
-        Column {
+        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
-                metricLabel,
+                pollutantSymbol,
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
-                metricValue,
-                style = MaterialTheme.typography.labelLarge,
+                pollutantValue,
+                style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onPrimaryContainer
             )
             Text(
-                metricValue,
+                pollutantName,
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -50,7 +56,7 @@ fun PollutantDetailsCard(modifier: Modifier = Modifier, metricLabel: String, met
 @Preview(name = "Light")
 fun PollutantDetailsCardLightPreview() {
     ClyroTheme(darkTheme = false) {
-        PollutantDetailsCard(metricLabel = "PM₂.₅", metricValue = "72%")
+        PollutantDetailsCard(pollutantSymbol = "PM₂.₅", pollutantValue = "72%", pollutantName = "")
     }
 }
 
@@ -58,6 +64,10 @@ fun PollutantDetailsCardLightPreview() {
 @Preview(name = "Dark")
 fun PollutantDetailsCardDarkPreview() {
     ClyroTheme(darkTheme = true) {
-        PollutantDetailsCard(metricLabel = "PM₁₀", metricValue = "3 · Moderate")
+        PollutantDetailsCard(
+            pollutantSymbol = "PM₁₀",
+            pollutantValue = "3 · Moderate",
+            pollutantName = ""
+        )
     }
 }

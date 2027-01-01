@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.mmdpuff.clyro.features.forecast.ForecastScreen
+import com.mmdpuff.clyro.features.airQuality.AirQualityScreen
 import com.mmdpuff.clyro.ui.theme.ClyroTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             ClyroTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    ForecastScreen(Modifier.padding(innerPadding))
+                    AirQualityScreen(Modifier.padding(innerPadding))
                 }
             }
         }
