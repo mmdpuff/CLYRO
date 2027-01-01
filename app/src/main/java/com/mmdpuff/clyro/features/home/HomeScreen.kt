@@ -1,8 +1,9 @@
 package com.mmdpuff.clyro.features.home
 
+import android.os.Build
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,7 +14,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -22,9 +22,11 @@ import com.mmdpuff.clyro.features.home.components.getHourlyForecast
 import com.mmdpuff.clyro.ui.components.CurrentConditions
 import com.mmdpuff.clyro.ui.components.DailyForecast
 import com.mmdpuff.clyro.ui.components.HourlyForecast
+import com.mmdpuff.clyro.ui.components.OpenAstronomy
 import com.mmdpuff.clyro.ui.components.WeatherDetailsCard
 import org.koin.androidx.compose.koinViewModel
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun HomeScreen(modifier: Modifier = Modifier, viewModel: HomeViewModel = koinViewModel()) {
 
@@ -33,23 +35,14 @@ fun HomeScreen(modifier: Modifier = Modifier, viewModel: HomeViewModel = koinVie
 
     when {
         uiState.isLoading -> CircularProgressIndicator()
-        uiState.error != null -> Log.d("Errrr",uiState.error!!)
-
-//            Column(
-//            Modifier.fillMaxSize(),
-//            verticalArrangement = Arrangement.Center,
-//            horizontalAlignment = Alignment.CenterHorizontally
-//        ) {
-//            Text(text = uiState.error!!)
-//        }
-
+        uiState.error != null -> Log.d("Error", uiState.error!!)
         uiState.forecast != null ->
             with(uiState.forecast!!) {
                 LazyColumn(
                     modifier
                         .fillMaxSize()
                         .padding(20.dp, 0.dp),
-                    verticalArrangement = Arrangement.spacedBy(15.dp)
+                    verticalArrangement = Arrangement.spacedBy(25.dp)
                 ) {
                     item {
                         CurrentConditions(
@@ -128,6 +121,9 @@ fun HomeScreen(modifier: Modifier = Modifier, viewModel: HomeViewModel = koinVie
                             )
 
                         }
+                    }
+                    item {
+                        OpenAstronomy(sunset = forecast.forecastday.first().astro.sunset)
                     }
                 }
             }
