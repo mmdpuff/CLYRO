@@ -2,13 +2,13 @@ package com.mmdpuff.clyro.features.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mmdpuff.clyro.core.network.ApiService
+import com.mmdpuff.clyro.domain.repository.ForecastRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class HomeViewModel(val api: ApiService) : ViewModel() {
+class HomeViewModel(val repository: ForecastRepository) : ViewModel() {
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState = _uiState.asStateFlow()
 
@@ -25,7 +25,7 @@ class HomeViewModel(val api: ApiService) : ViewModel() {
                 )
             }
             try {
-                val foreCast = api.getForecast("64ed83b2041740448c6154455262712", query = "mashhad")
+                val foreCast = repository.getForecast()
                 _uiState.update {
                     it.copy(
                         forecast = foreCast,

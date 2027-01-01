@@ -1,5 +1,8 @@
 package com.mmdpuff.clyro.data.models.forecast
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Day(
     val air_quality: AirQuality,
     val avghumidity: Int,

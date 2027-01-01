@@ -1,5 +1,8 @@
 package com.mmdpuff.clyro.data.models.forecast
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Location(
     val country: String,
     val lat: Double,
