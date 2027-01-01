@@ -1,5 +1,8 @@
 package com.mmdpuff.clyro.data.models.forecast
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Forecastday(
     val astro: Astro,
     val date: String,

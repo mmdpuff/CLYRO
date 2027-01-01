@@ -1,5 +1,8 @@
 package com.mmdpuff.clyro.data.models.forecast
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Astro(
 
     val is_moon_up: Int,

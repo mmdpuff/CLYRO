@@ -32,7 +32,7 @@ internal fun createTypography(
         headlineSmall = style(22, 27),
         titleLarge = style(24, 27),
         titleMedium = style(20, 24),
-        titleSmall = style(17, 22),
+        titleSmall = style(17, 22, weight = FontWeight.SemiBold),
         bodyLarge = style(14, 19),
         bodyMedium = style(14, 18),
         bodySmall = style(12, 16),

@@ -26,7 +26,14 @@ import com.mmdpuff.clyro.R
 import com.mmdpuff.clyro.ui.theme.ClyroTheme
 
 @Composable
-fun CurrentConditions(modifier: Modifier = Modifier) {
+fun CurrentConditions(
+    modifier: Modifier = Modifier,
+    cityName: String = "San Francisco",
+    localObservationTime: String = "MON, OCT 19 · 9:41 AM",
+    currentTemperature: String = "16",
+    currentCondition: String = "Partly cloudy",
+    feelsLikeAndRange: String = "16°  ·  H 19°  /  L 13°"
+) {
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
 
     val gradientColors = if (isDark) {
@@ -56,12 +63,12 @@ fun CurrentConditions(modifier: Modifier = Modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
-                    "San Francisco",
+                    cityName,
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.tertiary
                 )
                 Text(
-                    "MON, OCT 19 · 9:41 AM",
+                    localObservationTime,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.tertiaryContainer
                 )
@@ -70,7 +77,7 @@ fun CurrentConditions(modifier: Modifier = Modifier) {
                     horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     Text(
-                        "16°", style = MaterialTheme.typography.displayLarge,
+                        "${currentTemperature}°", style = MaterialTheme.typography.displayLarge,
                         color = MaterialTheme.colorScheme.tertiary
                     )
                     Text(
@@ -79,12 +86,12 @@ fun CurrentConditions(modifier: Modifier = Modifier) {
                     )
                 }
                 Text(
-                    "Partly cloudy",
+                    currentCondition,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.tertiary
                 )
                 Text(
-                    "Feels like 16°  ·  H 19°  /  L 13°",
+                    feelsLikeAndRange,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.tertiaryContainer
                 )
