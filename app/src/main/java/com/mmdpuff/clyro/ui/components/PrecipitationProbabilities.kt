@@ -26,7 +26,7 @@ fun PrecipitationProbabilities(modifier: Modifier = Modifier,chanceRain: String,
                 color = MaterialTheme.colorScheme.surface,
                 shape = MaterialTheme.shapes.medium
             )
-            .padding(10.dp)
+            .padding(15.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
