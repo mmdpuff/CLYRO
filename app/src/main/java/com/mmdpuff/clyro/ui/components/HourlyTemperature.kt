@@ -23,7 +23,9 @@ import com.mmdpuff.clyro.ui.theme.ClyroTheme
 @Composable
 fun HourlyTemperature(
     modifier: Modifier = Modifier,
-    hourlyTemperatureDTO: List<HourlyTemperatureDTO>
+    hourlyTemperatureDTO: List<HourlyTemperatureDTO>,
+    maxTemp: String = "0",
+    minTemp: String = "0"
 ) {
     Box(
         modifier
@@ -32,7 +34,7 @@ fun HourlyTemperature(
                 color = MaterialTheme.colorScheme.surface,
                 shape = MaterialTheme.shapes.medium
             )
-            .padding(10.dp)
+            .padding(15.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Row(
@@ -53,7 +55,7 @@ fun HourlyTemperature(
                     )
                 }
                 Text(
-                    "19° / 13°",
+                    "$maxTemp / $minTemp",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
