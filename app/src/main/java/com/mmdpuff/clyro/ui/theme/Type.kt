@@ -24,21 +24,49 @@ internal fun createTypography(
     )
 
     return Typography(
-        displayLarge = style(94, 94),
-        displayMedium = style(44, 46),
-        displaySmall = style(36, 40),
-        headlineLarge = style(36, 40),
-        headlineMedium = style(22, 25),
-        headlineSmall = style(22, 27),
-        titleLarge = style(24, 27),
-        titleMedium = style(20, 24),
-        titleSmall = style(17, 22, weight = FontWeight.SemiBold),
+        displayLarge = style(
+            94, 94, weight = FontWeight.SemiBold
+        ),
+        displayMedium = style(
+            44, 46, weight = FontWeight.SemiBold
+        ),
+        displaySmall = style(
+            36, 40, weight = FontWeight.SemiBold
+        ),
+        headlineLarge = style(
+            36, 40, weight = FontWeight.SemiBold
+        ),
+        headlineMedium = style(
+            22, 25, weight = FontWeight.SemiBold
+        ),
+        headlineSmall = style(
+            22, 27, weight = FontWeight.SemiBold
+        ),
+        titleLarge = style(
+            24, 27, weight = FontWeight.SemiBold
+        ),
+        titleMedium = style(
+            20, 24, weight = FontWeight.SemiBold
+        ),
+        titleSmall = style(
+            17, 22, weight = FontWeight.SemiBold
+        ),
         bodyLarge = style(14, 19),
-        bodyMedium = style(14, 18),
-        bodySmall = style(12, 16),
-        labelLarge = style(13, 17),
-        labelMedium = style(11, 15),
-        labelSmall = style(10, 14)
+        bodyMedium = style(
+            14, 18, weight = FontWeight.SemiBold
+        ),
+        bodySmall = style(
+            12, 16, weight = FontWeight.Medium
+        ),
+        labelLarge = style(
+            13, 17, weight = FontWeight.SemiBold
+        ),
+        labelMedium = style(
+            11, 15, weight = FontWeight.Medium
+        ),
+        labelSmall = style(
+            10, 14, weight = FontWeight.Medium
+        )
     )
 }
 
