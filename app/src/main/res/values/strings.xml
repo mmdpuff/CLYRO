@@ -5,4 +5,8 @@
     <string name="DailyForecastTitle">3-day forecast</string>
     <string name="HourlyTemperatureTitle">Hourly temperature</string>
     <string name="TemperatureUnitsAndTimeZone">Local time · °C</string>
+    <string name="precipitation">Precipitation</string>
+    <string name="ChanceOfSnow">Chance of snow</string>
+    <string name="ChanceOfRain">Chance of rain</string>
+    <string name="HourlyDetails">Hourly details</string>
 </resources>
